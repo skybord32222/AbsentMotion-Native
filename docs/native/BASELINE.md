@@ -10,7 +10,7 @@
 - Exact upstream commit: `0ce2335980d0018c0334016172515dfcc1a23d70`.
 - Native development branch: `native/v1`, created from that release without Maria commits.
 
-The upstream release advertises published Android/desktop artifacts. That is upstream release evidence, not an independently verified build of this fork. Do not call this baseline build-accepted until B01 has real evidence.
+The upstream release advertises published Android/desktop artifacts. That is upstream release evidence, not an independently verified build of this fork. Do not call this baseline build-accepted until P15 has real platform build evidence.
 
 ## What stays separate
 
@@ -22,7 +22,7 @@ Local checkout storage can reuse the preserved public upstream object store to a
 
 [Upstream build instructions](../BUILD.md) remain authoritative for SDK/JDK/NDK and native dependencies. The [shared layout](../../shared/README.md) identifies common Kotlin/C++ code and platform separation.
 
-Candidate native integration surfaces, to inspect before editing:
+Inspected native integration surfaces used by the programming specification:
 
 - [EditorState](../../shared/kotlin/app/absentmotion/editor/EditorState.kt): current project, selection, editor lifecycle and edit machinery.
 - [LayerTools](../../shared/kotlin/app/absentmotion/ui/editor/LayerTools.kt): native editor tool entry points.
@@ -30,10 +30,10 @@ Candidate native integration surfaces, to inspect before editing:
 - [MediaTab adapter](../../shared/kotlin/app/absentmotion/ui/editor/MediaTab.kt#L110-L168): actual project/keyframe commit adapter. Whole-list replacement, time clamping/deduplication and lock handling are not safe defaults for a non-destructive native bake.
 - [ToolRun](../../shared/kotlin/app/absentmotion/tools/custom/ToolRun.kt): upstream command validation/interface, useful as a reference, not a new MAE execution path.
 
-The first required design step is the [native edit contract](NATIVE_EDIT_CONTRACT.md), including serialized key-time precision and the distinction between undo grouping and rollback.
+The [native snapshot/edit specification](NATIVE_EDIT_CONTRACT.md) now defines the frame-center grid, axis/angle/pivot mappings, serialized-time checks and prepared-edit implementation. These are programming tasks, not another discovery prerequisite.
 
 Upstream 5.5.0 includes JavaScript/WASM custom tools and advertises Text Physics. Those are inherited upstream features, not Maria compatibility additions and not yet a verified replacement for MAE's full physics workflow. Preserve tool verification and limits. This fork's first-party native implementation must not disable signatures or add an AE facade to use them.
 
 ## Initial environment constraints
 
-The setup host had less than 1 GB free; upstream documents roughly 15 GB for full Android/native dependencies. Do not download SDK/Skia/Gradle toolchains here merely to obtain a green setup report. The initial sparse checkout contains planning, common sources and tooling; a full build requires the remaining platform files/submodules as documented upstream. Use an adequately provisioned build host or hosted build for B01.
+The setup host has less than 1 GB free; upstream documents roughly 15 GB for full Android/native dependencies. The sparse checkout was expanded to include Android/desktop/Windows source for the completed integration inspection, but no large SDK/Skia/Gradle installation or app build was performed. The installed Java is OpenJDK 27, not the app's required JDK 21. P10 therefore starts with an SDK-independent core; P15 uses an adequately provisioned host for actual app compilation. Do not turn resource setup into another blocker on writing the isolated model.

@@ -25,7 +25,7 @@ Keep work small and outcome-based. Record only actual completion evidence. New s
 
 ## D003 Release pin and platform focus
 
-Status: selected setup baseline; fork build proof pending B01.
+Status: selected setup baseline; fork platform build proof is required by P15.
 
 Start from upstream 5.5.0 at `0ce2335980d0018c0334016172515dfcc1a23d70`, not the older Maria baseline. Android arm64 and Windows x64 are the first delivery targets. Preserve shared code portability and inherited other platforms; do not claim their verification from these two targets.
 
@@ -33,10 +33,18 @@ Newer upstream versions require a deliberate rebase/merge with recorded source/b
 
 ## D004 Native integration and reuse policy
 
-Status: selected implementation direction; exact solver and integration design pending P01.
+Status: technical implementation selection after completed source discovery and an authored solver probe.
 
-First inspect AM 5.5.0's keyframe, undo and existing tool facilities, including the advertised Text Physics overlap. Prefer a first-party compiled native tool and existing editor APIs. Do not remove or weaken the inherited JavaScript/WASM tool subsystem or trust checks merely because this fork is native-focused.
+Use a first-party Kotlin/JVM core with pinned `org.dyn4j:dyn4j:5.0.2`. It provides genuine rigid contacts/angular response/joints without a new JS runtime or native ABI dependency. Reuse AM's selected layers, bounds/outlines, `previewChange`, scene model, history and save queue. The inspected Community Text Physics sources simulate independent fallers; do not expand that approximation and label it a complete collision engine. Preserve it and its trust checks unchanged.
 
-Reuse Maria work only after identifying an independently useful native/editor change, reviewing its dependencies against 5.5.0 and verifying it here. No compatibility package/bridge/runtime code is assumed necessary. No claim of bit-identical Matter.js trajectories or complete MAE feature coverage is made before inventory and behavioral acceptance are specified.
+The reference frontend uses Matter.js 0.20.0. Native feature/workflow parity does not imply bit-identical contacts, sleeping or trajectories across different solvers. Implement explicit unit/material mappings and native acceptance tests; do not claim a literal engine port. The initial deliverable includes interacting layers, static obstacles, rotation, real preview and editable position/rotation bake, not just analytic free fall.
 
-Independent source review remains required for security or project-corruption risks; it is not a requirement to ask the human to approve every ordinary coding step. Ask for a genuinely consequential product/behavior choice when source/reference inspection cannot resolve it.
+Reuse Maria work only when an independently useful native/editor change is identified and verified against this baseline. No compatibility package/bridge/runtime stack is needed. Keep original source/assets private and add the selected public dependency's notices through the existing mechanism.
+
+Independent source review remains required for security or project-corruption risks; it is not a requirement to ask the human to approve every ordinary coding step. Ask for genuinely consequential product/behavior changes, not routine implementation details. See [discovery](DISCOVERY.md) and [first-delivery programming steps](FIRST_TOOL.md).
+
+## D005 Discover first and plan programming
+
+Status: explicit human instruction on 2026-12-05.
+
+The previous index deferred discovery and over-narrowed the first feature before reading the frontend. That was corrected by inspecting archive-matched original source, both public Text Physics backends, AM integration and a concrete solver probe. The master index now contains programming batches with files, mappings, dependencies and tests. No further generic discovery/scope phase is a prerequisite for P10. Unexecuted platform/UI verification remains honest acceptance work, not a reason to postpone the isolated core.

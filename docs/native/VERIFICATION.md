@@ -1,46 +1,44 @@
-# Verification and evidence
+# Verification and current evidence
 
-[Master index](../../PLAN.md) · [Baseline](BASELINE.md) · [First tool](FIRST_TOOL.md)
+[Master index](../../PLAN.md) · [Discovery results](DISCOVERY.md) · [First delivery](FIRST_TOOL.md)
 
 ## Evidence policy
 
-Prefer cheap, informative checks: source inspection, pure-model regression tests, syntax/type checks, platform builds and independent source review. Do not repeatedly execute the original MAE package or a broad UI suite. This native plan does not require the original extension to execute.
+Prefer source inspection, isolated model tests, syntax/type checks, platform builds and independent review. Do not repeatedly launch the original MAE UI or run broad acceptance suites after each patch. Feature acceptance concerns the native implementation, not execution of the original extension.
 
-No runtime result follows from static review or a successful compiler. Mark every unexecuted check as pending/unavailable. A passing upstream release or a check in Maria is not proof of a build or feature in this fork. Record the exact commit, command/environment, result and limitations for meaningful checks.
+Source-backed discovery is complete for the programming plan. No runtime conclusion follows from reading source. The small authored solver probe below establishes only that library/API feasibility; it is not an AM app build, native UI test or MAE trajectory comparison.
 
-## B01 Baseline acceptance
+## P15 Completion checks
 
-Before implementing project mutations:
+Run these checks as the implementation becomes available, not as another preliminary research gate:
 
-- Audit the pinned build scripts and platform requirements; confirm the necessary source/submodules are present on the selected build host.
-- Record actual Kotlin/native compilation for Android arm64 and Windows x64, or document the exact remaining blocker. Do not install a multi-GB toolchain onto the space-constrained setup host.
-- Identify existing baseline failures separately from new regressions. Never suppress a failing requirement simply to obtain green output.
-- Inspect the current native project/undo/keyframe API and upstream Text Physics/tool overlap before claiming that a usable mutation path exists.
+1. **P10/P12 isolated core:** compile/test without Android/Skia. Verify finite poses, pair contacts, static obstacles/walls, angular response, reset/replay, material/weight changes, first-pose identity, frame/substep/time-scale rules, angle unwrapping, cancellation and resource limits.
+2. **P11/P13 model/edit tests:** snapshot identity/unsupported inputs, pivot/sign conversion, native timestamp serialization/round-trip, existing-key protection, all-or-nothing multi-layer candidate, stale/locked/recording rejection, no-op/refusal reporting, synchronous publication failure and exact undo/redo. Run setup XML round-trip and save-queue failure/recovery checks.
+3. **Platform compilation:** Android arm64 and Windows x64 shared/native compilation on adequately provisioned hosts using upstream's documented JDK 21/SDK/NDK. Preserve inherited targets and report untested platforms honestly. Inspect inherited workflow triggers before dispatch; no PR/issue coordination is required.
+4. **One focused native milestone:** select at least two real layers plus a static obstacle, preview actual collision/rotation in the renderer, cancel without edits, bake editable keys, undo/redo and save/flush/reopen. Confirm baked/native-preview samples agree and unrelated content is unchanged. A synthetic canvas or solver-only demo does not pass.
 
-A hosted build may be used when resources are available, without GitHub issue/PR coordination. Avoid enabling automatic full builds/release jobs accidentally; examine inherited workflow triggers before dispatch. No fork installer, signing identity or release process has been verified yet.
+Independent exact-commit review is required before integrating project-mutation/history/security-sensitive code. Correct code and a compiler pass still do not establish native UI or durable persistence behavior.
 
-## N01 Verification ladder
+## Recorded discovery and feasibility
 
-1. Pure calculation: deterministic frame sampling, gravity/settings behavior, time/coordinate conversion, finite-value/range limits and cancellation.
-2. Edit boundary: selected-layer identity/revision checks, unsupported input, existing-key protection, all-or-nothing application and undo snapshot integrity.
-3. Platform compile: shared Kotlin and relevant native code for the initial targets.
-4. Focused native milestone: actual keyframes, undo/redo, save/reopen and scrubbing on a real project. Use the smallest check that establishes the claim; do not call a source-only demo acceptance.
+| Check | Observed result | Limits |
+|---|---|---|
+| Original input identity | Archive SHA-256 recorded; five inspected frontend/library files match their original members byte-for-byte | No decoder/source-fidelity or original runtime claim |
+| Existing AM tool overlap | Pinned Community C/Rust/wrapper source inspected: independent fall/floor behavior, not general rigid-body collision | Shipped WASM binary was not executed or proven identical to either source build |
+| Native integration | Selection, preview override, coordinate matrix, keys, history and save paths source-inspected | Not native runtime acceptance |
+| Solver artifact | dyn4j 5.0.2, 486543 bytes, published checksum matched; SHA-256 in discovery record | No app dependency integrated yet |
+| Solver API/behavior probe | Authored Java source compiled with `javac --release 8`; ran on OpenJDK 27; pair contacts, floor bounce, contact-induced angular motion, finite poses and repeat replay passed | Not JDK 21 app compilation, Android/Windows proof or comparison with original MAE |
+| Portability inspection | Ordinary core class version 50; 295 classes scanned, no AWT/Swing references or bundled native libraries found | `jdeps` absent; bounded reference scan is not full Android API verification |
+| Planning checks | Revised index/specifications passed: 10 documents, 97 links, 15 work rows; `git diff --check` passed | No feature completion follows from Markdown checks |
+| AM Android/Windows builds | Not run | Space-constrained host lacks full documented setup; use suitable build host for P15 |
+| Native feature implementation/UI/undo/persistence | Not implemented / not run | Concrete programming batches P10 onward remain to execute |
 
-Independent exact-commit review is required for mutation/data-loss and security-sensitive changes before integrating them. Review of code is not automatic approval of later runtime evidence.
+The probe source SHA-256 is `171b9c1b7cc84091945a626036dec810aad1c1cbd6a298271cdceb4a6addaf57`. It runs authored numeric scenes against the chosen public library only; no original host/frontend code is evaluated. Probe and JAR stay in local research, not this public repository.
+
+The optional REA static graph request timed out without a typed analysis result and was not retried. It supplies no coverage/acceptance evidence; direct source inspection and archive hashes were used instead. There is no dependency on repairing that optional graph before coding the core.
 
 ## Planning check
 
-Run `python3 -B tools/check_native_plan.py` after editing the master index or native planning documents. It verifies the linked local files/anchors and rejects issue/PR coordination links and private-research paths in those documents. It does not fetch URLs, build the app or validate feature behavior.
+Run `python3 -B tools/check_native_plan.py` and `git diff --check` for the updated index/specifications. The checker validates local links/anchors and work-row statuses and rejects coordination/private-host-path links; it does not fetch URLs or test application behavior. Six negative checker cases were checked during foundation setup.
 
-## Current record
-
-| Area | State | Scope |
-|---|---|---|
-| Upstream source identity | established | v5.5.0 / `0ce2335980d0018c0334016172515dfcc1a23d70` |
-| Fresh native branch | established | Clean upstream descendant, not Maria's compatibility history |
-| Planning-link and whitespace checks | passed for setup | 8 indexed documents, 44 links, 7 work rows; checker syntax, six negative checker cases and `git diff --check` passed; no URLs fetched |
-| Fork Android/Windows compilation | not run | Build host/toolchains and baseline audit still required |
-| Native MAE-style calculation/UI/bake | not implemented | No tool result or feature-parity acceptance claimed |
-| Native undo/persistence milestone | not run | Required when N01 implementation is ready |
-
-Append bounded verification records as implementation proceeds; keep links to detailed logs where useful without copying private captures or original source into Git.
+Record exact implementation commits, commands, environment, results and limitations as coding proceeds. Do not transplant passing Maria probes as this fork's evidence or describe unavailable checks as passed. Full builds need the disk/toolchains in [upstream build instructions](../BUILD.md), not an opportunistic multi-GB installation on the setup host.

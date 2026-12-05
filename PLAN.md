@@ -1,35 +1,45 @@
-# Native motion-tools plan
+# Native motion-tools programming plan
 
-This is the master work index for this fork. Detailed requirements live in the linked documents, not GitHub issues, PR threads or a separate task board. Update this file when work starts, changes scope or is verified.
+This is the master work index. Requirements, programming steps and evidence live in the linked Markdown documents, not GitHub issues, PR threads or a parallel task board.
 
-## Direction
+## Direction and current result
 
-Build MAE-style motion/physics functionality directly into AbsentMotion. Success means useful native tools operating on real projects, not execution of the original Adobe extension. The AE-compatibility experiment is paused and preserved separately; it is not complete and is not the base of this fork.
+Implement MAE-style physics/motion directly in AbsentMotion's native editor. Do not execute the original Adobe extension. Maria and its unfinished compatibility objective are paused and preserved, not completed or used as this fork's base.
 
-- Upstream: [AbsentMotion v5.5.0](https://github.com/Comett1225/AbsentMotion/releases/tag/v5.5.0).
-- Exact base: `0ce2335980d0018c0334016172515dfcc1a23d70`.
-- Working branch: `native/v1`; use focused direct commits, not PRs.
-- Targets: Android arm64 and Windows x64 first; preserve inherited platforms.
-- Current result: fork/planning foundation only. No native MAE-style feature is implemented or verified yet.
+Base: [AM v5.5.0](https://github.com/Comett1225/AbsentMotion/releases/tag/v5.5.0), commit `0ce2335980d0018c0334016172515dfcc1a23d70`. Branch: `native/v1`, focused direct commits. Initial delivery targets: Android arm64 and Windows x64.
+
+**Discovery is done for this programming plan.** [Results](docs/native/DISCOVERY.md) establish the original collision/rotation workflow, AM's reusable native interfaces and a checked native solver choice. The earlier analytic falling-rectangle milestone was insufficient and is superseded. No native product feature or app build is claimed yet.
+
+First deliverable: selected native layers physically collide/rotate against each other and static obstacles, preview through AM's renderer, and bake editable position/rotation keys with undo and persistence. Use built-in Kotlin/JVM code and dyn4j, not another JS/AE compatibility runtime.
 
 ## Work index
 
-| ID | Status | Work and detailed document | Dependency / completion condition |
+| ID | Status | Programming work | Dependency / completion condition |
 |---|---|---|---|
-| F00 | done | [Clean fork and pinned baseline](docs/native/BASELINE.md) | Exact release base established; Maria untouched; planning links checked. This does not mean the app builds here. |
-| P01 | in-progress | [Feature inventory and upstream overlap](docs/native/FEATURES.md) | Private host-reference source assessed; confirm the first-slice gap and frontend settings without requiring the entire catalog before coding. |
-| B01 | ready | [Fork baseline verification](docs/native/VERIFICATION.md) | Record actual type/build evidence for this fork; keep unavailable checks explicit. Can proceed alongside P01. |
-| N00 | ready | [Native time, coordinates and edit contract](docs/native/NATIVE_EDIT_CONTRACT.md) | Specify sampling, serialized key times, supported transforms and one guarded scene edit before choosing the solver. |
-| N01 | blocked | [First complete tool: native gravity bake](docs/native/FIRST_TOOL.md) | First-slice P01 findings, N00 and a usable B01 build baseline; then calculation, controls, undoable native edits and persistence. |
-| N02 | planned | [Evidence-selected native expansions](docs/native/FEATURES.md#later-capabilities) | N01 accepted; expand only from the verified inventory, not an invented feature list. |
-| C01 | paused | [Compatibility experiment and pivot decision](docs/native/DECISIONS.md#d001-native-features-instead-of-ae-compatibility) | Preserve Maria/research. No compatibility worker, issue triage or acceptance runs under this native plan. |
+| F00 | done | [Clean fork and baseline pin](docs/native/BASELINE.md) | Fork established; Maria preserved; does not imply app build acceptance. |
+| D00 | done | [Source discovery and solver feasibility](docs/native/DISCOVERY.md) | Archive-matched frontend, host reference, Community C/Rust source, native integration and authored solver probe checked. |
+| P10 | ready | [Standalone physics core, types, units and dependency](docs/native/FIRST_TOOL.md#p10-core-module) | Add SDK-independent module, pinned dependency/notices, validation and tests. This is the next programming task. |
+| P11 | planned | [Native selection and immutable geometry snapshots](docs/native/NATIVE_EDIT_CONTRACT.md#p11-snapshot-adapter) | P10 types; implement known frame/pivot/sign mappings and explicit input guards. |
+| P12 | planned | [Rigid-body solver, materials and frame sampling](docs/native/FIRST_TOOL.md#p12-solver-and-sampling) | P10; genuine contacts/rotation, static walls and deterministic result tracks. Can proceed alongside P11. |
+| P13 | planned | [Protected keyframe builder, undo and saved setup](docs/native/NATIVE_EDIT_CONTRACT.md#p13-guarded-bake-and-save) | P10/P11 types; pure candidate builder, serialized-time validation, guarded result and history/save tests. |
+| P14 | planned | [Native Physics controls and real-scene preview](docs/native/FIRST_TOOL.md#p14-native-controls-and-preview) | P11/P12/P13; one result drives preview and final bake; no new renderer/runtime. |
+| P15 | planned | [Build and accept the first complete feature](docs/native/VERIFICATION.md#p15-completion-checks) | Core/edit tests, Android/Windows builds and focused real-project preview/bake/undo/save/reopen. |
+| P20 | planned | [Contour, compound, alpha and parent geometry](docs/native/ADVANCED.md#p20-geometry-and-transform-support) | First delivery; extend explicit proxies using native outlines/decomposition and native transforms. |
+| P21 | planned | [Pins, springs, hinges, chains and physical ropes](docs/native/ADVANCED.md#p21-constraints-and-ropes) | First delivery; typed joints plus baked native constraint/rope visuals. |
+| P22 | planned | [Kinematics, deforming colliders and triggers](docs/native/ADVANCED.md#p22-kinematics-and-lifecycle-gates) | Core/edit pipeline; native animation sampling, sensors/wake/in-out/release and non-destructive animated-source bake. |
+| P23 | planned | [World tracks, wind, forces and motion behaviors](docs/native/ADVANCED.md#p23-world-timeline-and-force-behaviors) | Core; seeded force/torque stacks, parameter tracks and deterministic scrub replay. |
+| P24 | planned | [Scale, spawn/death, emitters and glue clumps](docs/native/ADVANCED.md#p24-scale-spawning-and-clumps) | Typed result/writer extended for scale, child layers, lifetimes and compound membership. |
+| P25 | planned | [Presets and finished native workflow](docs/native/ADVANCED.md#p25-presets-and-finished-workflow) | Versioned full setup, ID-safe copy/paste, reset, packaging and native tool integration. |
+| C01 | paused | [Original compatibility experiment](docs/native/DECISIONS.md#d001-native-features-instead-of-ae-compatibility) | Preserve Maria/research; no compatibility worker or issue triage under this native plan. |
 
-Statuses: `ready` = can start; `in-progress` = actively being implemented; `blocked` = named prerequisite missing; `planned` = not selected for the current slice; `done` = linked evidence satisfies that row; `paused` = deliberately not pursued. A source change or checked box alone is not proof that a feature works.
+Statuses: `ready` = start coding; `in-progress` = implementation active; `planned` = sequenced coding work; `blocked` = concrete missing prerequisite; `done` = linked evidence satisfies that row; `paused` = deliberately not pursued. Discovery completion is not product completion.
 
-## Next action
+## Next commit
 
-Start P01 with the existing AM tool/keyframe interfaces and its newly advertised Text Physics tool. Determine what is already reusable, then either confirm the proposed gravity-bake slice or revise its specification here. Do not rebuild an upstream feature blindly or start another scripting compatibility layer.
+Implement P10: create the standalone `physics-core` module and its types/unit/validation tests, wire its dependency into both app builds and retain dependency notices. Do not add another discovery/scope milestone. Full app builds are a feature-acceptance requirement, not a reason to postpone SDK-independent programming.
 
-## Working rules
+## Supporting documents
 
-See [agent workflow](AGENTS.md), [decisions](docs/native/DECISIONS.md) and [verification](docs/native/VERIFICATION.md). Keep the index small: add a focused specification only when its work is concrete. Source/type/build checks come first; use focused native UI checks at meaningful milestones, not repeated original-MAE executions.
+[Confirmed feature ownership](docs/native/FEATURES.md) · [Decisions](docs/native/DECISIONS.md) · [Verification](docs/native/VERIFICATION.md) · [Agent workflow](AGENTS.md).
+
+Use source/model/type/build checks first and focused native UI checks at meaningful milestones. Keep original code/assets private. Native solver trajectories are not advertised as bit-identical to Matter.js; see the recorded backend decision and acceptance scope.

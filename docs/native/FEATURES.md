@@ -1,41 +1,39 @@
-# Native feature inventory
+# Confirmed feature map and implementation ownership
 
-[Master index](../../PLAN.md) · [First tool proposal](FIRST_TOOL.md)
+[Master index](../../PLAN.md) · [Discovery results and source receipts](DISCOVERY.md) · [First delivery](FIRST_TOOL.md) · [Later implementations](ADVANCED.md)
 
-## P01 Inventory before implementation
+Discovery for the programming plan is complete. The original frontend bytes were checked against the archive, the supplied host reference was inspected, AM's native integration points were read and both Community Text Physics backends were inspected. This is a source-backed capability map, not runtime acceptance or proof of every edge case.
 
-The target is MAE-style motion/physics behavior, not arbitrary AE plugin support. The table below is an initial investigation map, not a completed MAE catalog or a list of implemented features.
+## Programming map
 
-Inspect the existing private behavioral reference locally, without copying its code/assets into this repository. Compare each relevant control/workflow with upstream AM before selecting a solver or duplicating a feature. Record enough input/output behavior to write native tests. Ordinary source inspection does not require repeatedly launching the original MAE UI.
-
-## Private host-reference assessment
-
-The human supplied a readable decompiled host reference on 2026-12-05. Focused static assessment found selection/composition snapshots, approximated geometry, per-frame transform sampling and import of externally prepared motion tracks into new/duplicated compositions. The bake path can remove existing animation; that is not an instruction to copy destructive behavior into this native tool.
-
-This file is host-side geometry/bake plumbing. It does not establish the frontend's solver, gravity defaults, collision/material rules, preview determinism or full control coverage. Approximate geometry, duplicate declarations and swallowed exceptions prevent a fidelity claim. No original code was executed. The private source is not included here.
-
-## Initial capability map
-
-| Capability to investigate | Upstream evidence / starting point | Native work to establish |
+| Confirmed capability | Native implementation | Delivery |
 |---|---|---|
-| Select layers and obtain shape/world transforms | Existing native editor and keyframes; current coordinate behavior not yet audited here | Supported kinds, bounds, pivot/anchor, scale/rotation, grouping, locked layers and animated inputs |
-| Gravity and rigid-body motion | Upstream advertises Text Physics; its implementation is not in the inspected common Kotlin sources | Whether existing code covers reusable simulation or only a limited text workflow; confirm a general shape gap |
-| Body/material controls | No parity claim yet | Reference-supported static/dynamic behavior, mass/density, friction, restitution and initial velocity; document ranges/units |
-| World controls and contacts | No parity claim yet | Gravity, boundaries, floor/collision behavior and time stepping actually needed by the reference |
-| Preview/scrub and repeatable simulation | Native editor playback exists; no physics-preview parity established | Deterministic inputs, reset/cancel, frame sampling and correspondence between preview and baked result |
-| Bake to editable keyframes | Existing project keyframe interface in AM tools; native commit semantics need audit | Correct time/property mapping, atomic application, undo/redo, range handling and save/reopen |
-| Complex geometry and relationships | Native paths/groups exist; no reference coverage verified | Needed polygons/concavity, parenting, compound bodies and constraints; do not promise unsupported cases |
+| Interacting bodies with angular response, static obstacles, world walls | Standalone dyn4j core, collision proxies, frame sampler | P10/P12 |
+| Gravity, material/weight controls, friction and drag, time scale | Typed settings, explicit units/material adapter and contact tests | P10/P12 |
+| Native layer selection and transformed geometry/pivot | Immutable snapshot adapter using existing selection/bounds and native matrix rules | P11 |
+| Preview/reset and position/rotation bake | One simulation result, real native preview override, protected candidate-scene writer | P13/P14 |
+| Undo/redo, saved animation and saved physics setup | Single guarded native edit plus existing save/recovery queue | P13/P15 |
+| Exact/hull/proxy profiles, compound/concave geometry, padding/chamfer and image-alpha contours | Outline adapter, geometry validation/decomposition, native parent/local conversion | P20 |
+| Pins, distance bars, springs, hinges, chains and physical ropes | Native joint editor, dyn4j joints/segments and baked native path visuals | P21 |
+| Dynamic/static/sleeping/kinematic/inactive roles, groups/sensors, wake and in/out/release gates | Typed body state machine, native animation sampler and trigger/event pipeline | P22 |
+| Moving/scaling/deforming colliders | Sample native keys/contours, moving-surface velocity, preserve source animation | P20/P22 |
+| Wind/turbulence, attract/repel fields and facing | Seeded bounded force/torque evaluators | P23 |
+| World/behavior parameter keyframes and deterministic scrubbing | Typed linear/hold tracks and replay/cache tied to exact inputs | P23 |
+| Wiggle, Float, Pulse, Orbit, Swarm, Return Home, Face Motion, Look At | Native procedural force/torque stack with per-layer seed and schemas | P23 |
+| Heartbeat and Inflate | Collider-scale evaluation and native scale tracks | P24 |
+| Duplicator/emitter, Cell Split, Pop and Crumble | Stable child templates/IDs, bounded births/deaths/fragments and native layer creation | P24 |
+| Glue | Contact-driven clumps/compounds and derived member tracks | P24 |
+| Physics studio/template creation, saved projects/presets and setup copy/paste | Reuse AM native creation tools; versioned native setup schema | P24/P25 |
+| Optional error-bounded keyframe reduction | Time-based interpolation-error simplifier retaining shared times/endpoints and validating against dense tracks | P25 |
 
-## P01 acceptance
+No row is marked implemented merely because its source behavior has been identified. The [master index](../../PLAN.md) tracks actual programming state.
 
-- First bound the relevant N01 workflow and minimum controls, separating confirmed behavior from guesses. Do not wait for the entire future feature catalog before coding the selected slice.
-- Map existing upstream implementation to each confirmed requirement; link concrete source locations and note untested behavior.
-- Confirm or revise N01 before adding a dependency or user-facing control. If upstream already covers it, improve/reuse that path rather than build a parallel copy.
-- Specify native behavior, tolerances and cases needing a native end-to-end check. The host reference alone cannot establish simulation parity; obtain frontend/reference evidence before promising comparable trajectories. Do not silently replace exact requirements with visually plausible approximations.
-- Keep private references local. Public specs contain behavior, not private source, assets, paths or raw captures.
+## Native choices versus reference facts
 
-## Later capabilities
+The reference uses Matter.js 0.20.0. The native implementation uses a pinned JVM physics library to avoid another script runtime, not a verbatim solver port. Functional controls and workflow are the target; contact solving, sleep thresholds, numerical tolerances and trajectories will not be bit-identical. Native calibration and tests are programming work with explicit acceptance, not permission to claim equivalence from source inspection.
 
-N02 expands only after the first complete tool is accepted. Candidate areas are multi-body interactions, richer geometry/materials, contacts, constraints, preview quality and broader bake workflows. Their exact order depends on the completed inventory, not an assumed feature list.
+Initial bounding proxies and flat-root/static-input restrictions are deliberate first-delivery limits. They do not mean the reference lacks exact geometry, animation, joints or other body roles. Those features already have concrete implementation cohorts above. The old analytic free-fall-only milestone is superseded.
 
-Each selected expansion gets a focused specification linked from the master index, with supported inputs, unsupported-input behavior, model/edit boundaries, acceptance and verification. No blanket claim of full MAE parity until all confirmed requirements have evidence.
+## Exclusions
+
+Do not port licensing/activation, Adobe/CEP object models, JSXBIN execution, arbitrary script loading or private original UI/assets. Original-project/plugin execution remains the paused compatibility objective, not a hidden dependency of this native feature plan.
