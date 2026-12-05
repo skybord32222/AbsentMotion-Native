@@ -4,6 +4,8 @@
 
 # AbsentMotion
 
+> **Native-feature fork:** development on `native/v1` starts from upstream v5.5.0 and targets MAE-style tools implemented directly in the native editor, not AE plugin execution. Start with [PLAN.md](PLAN.md), the indexed work list and links to specifications, decisions and verification. No GitHub issue/PR workflow is used for this fork. The upstream release/download badges below describe upstream releases, not verified builds or features of this fork.
+
 <p align="center">
   <a href="https://github.com/Comett1225/AbsentMotion/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/Comett1225/AbsentMotion?label=latest%20version&style=for-the-badge&color=f07850"></a>
   <a href="https://github.com/Comett1225/AbsentMotion/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/Comett1225/AbsentMotion/total?label=downloads&style=for-the-badge&color=2b2b33"></a>
