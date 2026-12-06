@@ -26,12 +26,13 @@ Independent exact-commit review is required before integrating project-mutation/
 | Original input identity | Archive SHA-256 recorded; five inspected frontend/library files match their original members byte-for-byte | No decoder/source-fidelity or original runtime claim |
 | Existing AM tool overlap | Pinned Community C/Rust/wrapper source inspected: independent fall/floor behavior, not general rigid-body collision | Shipped WASM binary was not executed or proven identical to either source build |
 | Native integration | Selection, preview override, coordinate matrix, keys, history and save paths source-inspected | Not native runtime acceptance |
-| Solver artifact | dyn4j 5.0.2, 486543 bytes, published checksum matched; SHA-256 in discovery record | No app dependency integrated yet |
+| Solver artifact | dyn4j 5.0.2, 486543 bytes, published checksum matched; now declared in the core and included by both app build definitions | Full app linkage/packaging not yet built |
 | Solver API/behavior probe | Authored Java source compiled with `javac --release 8`; ran on OpenJDK 27; pair contacts, floor bounce, contact-induced angular motion, finite poses and repeat replay passed | Not JDK 21 app compilation, Android/Windows proof or comparison with original MAE |
 | Portability inspection | Ordinary core class version 50; 295 classes scanned, no AWT/Swing references or bundled native libraries found | `jdeps` absent; bounded reference scan is not full Android API verification |
 | Planning checks | Revised index/specifications passed: 10 documents, 97 links, 15 work rows; `git diff --check` passed | No feature completion follows from Markdown checks |
 | AM Android/Windows builds | Not run | Space-constrained host lacks full documented setup; use suitable build host for P15 |
-| Native feature implementation/UI/undo/persistence | Not implemented / not run | Concrete programming batches P10 onward remain to execute |
+| P10 core implementation | JDK 21 / Gradle 9.8.2 clean build: 22 tests pass; JVM 17 JAR and full dependency notice verified; included-module consumer passes | [Detailed record](CORE.md); no app/renderer acceptance |
+| Native simulation/UI/undo/persistence | Production adapter/editor integration not implemented / not run | P11/P12 onward remain to execute |
 
 The probe source SHA-256 is `171b9c1b7cc84091945a626036dec810aad1c1cbd6a298271cdceb4a6addaf57`. It runs authored numeric scenes against the chosen public library only; no original host/frontend code is evaluated. Probe and JAR stay in local research, not this public repository.
 

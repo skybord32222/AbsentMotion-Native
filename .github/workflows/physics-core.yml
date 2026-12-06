@@ -1,0 +1,44 @@
+name: physics-core
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['native/v1']
+    paths:
+      - 'physics-core/**'
+      - 'gradle/wrapper/**'
+      - '.github/workflows/physics-core.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Test core on Linux
+        if: runner.os != 'Windows'
+        run: ./gradlew -p physics-core test jar --no-daemon --max-workers=2
+      - name: Test core on Windows
+        if: runner.os == 'Windows'
+        run: .\gradlew.bat -p physics-core test jar --no-daemon --max-workers=2
+      - name: Upload core reports and JAR
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: physics-core-${{ matrix.os }}
+          path: |
+            physics-core/build/reports/tests/test
+            physics-core/build/test-results/test
+            physics-core/build/libs/*.jar
+          if-no-files-found: error

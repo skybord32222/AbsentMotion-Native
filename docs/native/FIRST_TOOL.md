@@ -10,7 +10,7 @@ Initial scope: unparented flat root-scene layers with static transforms, finite 
 
 ## P10 Core module
 
-Create standalone `physics-core/` with its own Gradle settings/build, Kotlin 2.4.21, JDK 21 toolchain, JVM target 17 and JUnit. It must run `../gradlew -p physics-core test` without Android SDK, Compose, Skia or app startup.
+Implemented foundation: see [P10 evidence](CORE.md) and the [module README](../../physics-core/README.md). The standalone `physics-core/` uses Kotlin 2.4.21, JDK 21, JVM target 17 and JUnit. From the repository root, `./gradlew -p physics-core test` runs without Android SDK, Compose, Skia or app startup. Production simulation orchestration remains P12.
 
 New core sources under `physics-core/src/main/kotlin/app/absentmotion/physics/`:
 

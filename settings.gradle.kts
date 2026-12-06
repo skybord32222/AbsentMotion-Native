@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "AbsentMotion"
-include(":app")
+include(":app", ":physics-core")
 project(":app").projectDir = file("android")
