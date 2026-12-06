@@ -42,7 +42,9 @@ Local JDK 21 / Gradle 9.8.2 / Kotlin 2.4.21 `./gradlew -p physics-core test jar 
 | Determinism/budgets | Equal replay and reordered-selection results; complete 64-body/601-sample results through paused and actual world-stepping paths |
 | Failure/cancellation | Invalid batch rejection, position-budget failure, cancellation before/during steps and final publication, cancellation inside a long frame, interruption and caller exception behavior |
 
-Existing foundation validation/unit tests remain in the same suite. Remote CI and exact-commit review results are recorded when observed, not inferred from local success.
+Existing foundation validation/unit tests remain in the same suite. Implementation commit `99eea7756b453a7dc5cc82e07eb10c74d9d3e209` passed [core CI run 47631332835](https://github.com/skybord32222/AbsentMotion-Native/actions/runs/47631332835): [Windows](https://github.com/skybord32222/AbsentMotion-Native/actions/runs/47631332835/job/146024326272) and [Linux](https://github.com/skybord32222/AbsentMotion-Native/actions/runs/47631332835/job/146024326457) jobs both completed successfully. This is standalone JVM core CI, not a Windows/Android application build.
+
+An independent exact-commit source review against `c496cf217a13287fe0a2411e02f71de4f57d5f00` found no blocking or other concrete actionable correctness defects in the adapter/types/clock/materials/tests scope. It checked the documented numerical/material/ownership contracts but did not rerun builds/tests; local and hosted execution evidence is recorded separately.
 
 ## Still not a completed native feature
 
