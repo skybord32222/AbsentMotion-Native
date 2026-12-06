@@ -32,7 +32,8 @@ Independent exact-commit review is required before integrating project-mutation/
 | Planning checks | P10 index/specification links and work-row checks passed; `git diff --check`, generated-notice freshness and comment-free source checks passed | No feature completion follows from Markdown checks |
 | AM Android/Windows builds | Not run | Space-constrained host lacks full documented setup; use suitable build host for P15 |
 | P10 core implementation | JDK 21 / Gradle 9.8.2 clean build: 22 local tests pass; JVM 17 JAR and full dependency notice verified; both parent-plugin layouts/consumer pass; Linux and Windows core CI successful at a827fbc57 | [Detailed record](CORE.md); source review found no blocking defects; no app/renderer acceptance |
-| Native simulation/UI/undo/persistence | Production adapter/editor integration not implemented / not run | P11/P12 onward remain to execute |
+| P12 production simulation | 54 local core tests pass: real contacts/rotation/materials/walls, deterministic sampling, cancellation and failure/budget guards | [Implementation record](SIMULATION.md); no native editor acceptance |
+| Native UI/undo/persistence | Editor integration not implemented / not run | P11/P13/P14/P15 remain to execute |
 
 The probe source SHA-256 is `171b9c1b7cc84091945a626036dec810aad1c1cbd6a298271cdceb4a6addaf57`. It runs authored numeric scenes against the chosen public library only; no original host/frontend code is evaluated. Probe and JAR stay in local research, not this public repository.
 

@@ -8,7 +8,7 @@ Implement MAE-style physics/motion directly in AbsentMotion's native editor. Do 
 
 Base: [AM v5.5.0](https://github.com/Comett1225/AbsentMotion/releases/tag/v5.5.0), commit `0ce2335980d0018c0334016172515dfcc1a23d70`. Branch: `native/v1`, focused direct commits. Initial delivery targets: Android arm64 and Windows x64.
 
-**Discovery is done for this programming plan.** [Results](docs/native/DISCOVERY.md) establish the original collision/rotation workflow, AM's reusable native interfaces and a checked native solver choice. The earlier analytic falling-rectangle milestone was insufficient and is superseded. P10's standalone core foundation is implemented and tested; no complete native product feature or app build is claimed yet.
+**Discovery is done for this programming plan.** [Results](docs/native/DISCOVERY.md) establish the original collision/rotation workflow, AM's reusable native interfaces and a checked native solver choice. The earlier analytic falling-rectangle milestone was insufficient and is superseded. P10's foundation and P12's production simulation are implemented/tested in the standalone core; no complete native editor feature or full app build is claimed yet.
 
 First deliverable: selected native layers physically collide/rotate against each other and static obstacles, preview through AM's renderer, and bake editable position/rotation keys with undo and persistence. Use built-in Kotlin/JVM code and dyn4j, not another JS/AE compatibility runtime.
 
@@ -20,7 +20,7 @@ First deliverable: selected native layers physically collide/rotate against each
 | D00 | done | [Source discovery and solver feasibility](docs/native/DISCOVERY.md) | Archive-matched frontend, host reference, Community C/Rust source, native integration and authored solver probe checked. |
 | P10 | done | [Standalone physics core, types, units and dependency](docs/native/CORE.md) | Clean JDK 21 build, 22 tests, included-module consumer, JVM 17 JAR and notices verified; not a completed app feature. |
 | P11 | ready | [Native selection and immutable geometry snapshots](docs/native/NATIVE_EDIT_CONTRACT.md#p11-snapshot-adapter) | P10 types; implement known frame/pivot/sign mappings and explicit input guards. |
-| P12 | ready | [Rigid-body solver, materials and frame sampling](docs/native/FIRST_TOOL.md#p12-solver-and-sampling) | P10; genuine contacts/rotation, static walls and deterministic result tracks. Can proceed alongside P11. |
+| P12 | done | [Rigid-body solver, materials and frame sampling](docs/native/SIMULATION.md) | Production world/contact/material/substep/cancellation adapter and 54 passing core tests; editor integration remains separate. |
 | P13 | planned | [Protected keyframe builder, undo and saved setup](docs/native/NATIVE_EDIT_CONTRACT.md#p13-guarded-bake-and-save) | P10/P11 types; pure candidate builder, serialized-time validation, guarded result and history/save tests. |
 | P14 | planned | [Native Physics controls and real-scene preview](docs/native/FIRST_TOOL.md#p14-native-controls-and-preview) | P11/P12/P13; one result drives preview and final bake; no new renderer/runtime. |
 | P15 | planned | [Build and accept the first complete feature](docs/native/VERIFICATION.md#p15-completion-checks) | Core/edit tests, Android/Windows builds and focused real-project preview/bake/undo/save/reopen. |
@@ -36,7 +36,7 @@ Statuses: `ready` = start coding; `in-progress` = implementation active; `planne
 
 ## Next commit
 
-Implement P12's production rigid-body adapter and material/frame/substep/cancellation tests in the verified core module. P11's native snapshot adapter can follow using the established types/mappings. Do not add another discovery/scope milestone or call backend smoke tests a finished Physics tool. Full app builds and editor acceptance remain P15.
+Implement P11's immutable native selection/geometry snapshot adapter using the tested core types/mappings. Then build P13's protected keyframe/setup edit and P14's native controls/preview. Do not add another discovery/scope milestone or call solver tests a finished Physics tool. Full app builds and editor acceptance remain P15.
 
 ## Supporting documents
 

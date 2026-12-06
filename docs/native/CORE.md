@@ -35,4 +35,4 @@ Exact implementation commit `a827fbc57a9e5c8acbd05387266c93f940138b0d`, against 
 
 ## Remaining programming
 
-P12 still implements the production world/material/substep/cancellation adapter and complete pose tracks. P11/P13/P14 still implement native snapshotting, guarded keyframe edits and controls/preview. P15 still supplies full platform compilation and native project undo/save/reopen proof. No Physics tool is declared complete from these module tests.
+The subsequent [P12 implementation](SIMULATION.md) adds the production world/material/substep/cancellation adapter and complete pose tracks. P11/P13/P14 still implement native snapshotting, guarded keyframe edits and controls/preview. P15 still supplies full platform compilation and native project undo/save/reopen proof. No Physics tool is declared complete from these module tests.
