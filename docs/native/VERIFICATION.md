@@ -29,9 +29,9 @@ Independent exact-commit review is required before integrating project-mutation/
 | Solver artifact | dyn4j 5.0.2, 486543 bytes, published checksum matched; now declared in the core and included by both app build definitions | Full app linkage/packaging not yet built |
 | Solver API/behavior probe | Authored Java source compiled with `javac --release 8`; ran on OpenJDK 27; pair contacts, floor bounce, contact-induced angular motion, finite poses and repeat replay passed | Not JDK 21 app compilation, Android/Windows proof or comparison with original MAE |
 | Portability inspection | Ordinary core class version 50; 295 classes scanned, no AWT/Swing references or bundled native libraries found | `jdeps` absent; bounded reference scan is not full Android API verification |
-| Planning checks | Revised index/specifications passed: 10 documents, 97 links, 15 work rows; `git diff --check` passed | No feature completion follows from Markdown checks |
+| Planning checks | P10 index/specification links and work-row checks passed; `git diff --check`, generated-notice freshness and comment-free source checks passed | No feature completion follows from Markdown checks |
 | AM Android/Windows builds | Not run | Space-constrained host lacks full documented setup; use suitable build host for P15 |
-| P10 core implementation | JDK 21 / Gradle 9.8.2 clean build: 22 tests pass; JVM 17 JAR and full dependency notice verified; included-module consumer passes | [Detailed record](CORE.md); no app/renderer acceptance |
+| P10 core implementation | JDK 21 / Gradle 9.8.2 clean build: 22 local tests pass; JVM 17 JAR and full dependency notice verified; both parent-plugin layouts/consumer pass; Linux and Windows core CI successful at a827fbc57 | [Detailed record](CORE.md); source review found no blocking defects; no app/renderer acceptance |
 | Native simulation/UI/undo/persistence | Production adapter/editor integration not implemented / not run | P11/P12 onward remain to execute |
 
 The probe source SHA-256 is `171b9c1b7cc84091945a626036dec810aad1c1cbd6a298271cdceb4a6addaf57`. It runs authored numeric scenes against the chosen public library only; no original host/frontend code is evaluated. Probe and JAR stay in local research, not this public repository.

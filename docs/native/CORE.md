@@ -21,13 +21,17 @@ Both [Android settings](../../settings.gradle.kts) / [dependency declaration](..
 |---|---|---|
 | Clean standalone `./gradlew -p physics-core clean test jar` | Passed on explicit OpenJDK 21.0.13.1 / Gradle 9.8.2 / Kotlin 2.4.21 | No Android SDK, Compose, Skia or app configuration loaded |
 | Model tests | 22 tests, zero failures/errors/skips | Core foundation only; no simulation orchestrator/editor acceptance |
-| Included-module/consumer check | Parent buildscript Kotlin-classpath layout passed; downstream Java consumer compiled and linked the core | Mirrors dependency/plugin arrangement, not a complete Android app build |
+| Included-module/consumer check | Both parent buildscript-classpath and desktop-style root Kotlin-plugin layouts passed; downstream Java consumer compiled/linked/executed the core API | Mirrors dependency/plugin arrangement, not a complete Android/desktop app build |
 | Packaged JAR | Classes target version 61 (JVM 17); full dyn4j notice bytes verified in JAR | Not an Android/Windows application artifact |
 | Notices | Generator and freshness check passed | Existing notices retained |
 
 The core tests cover defensive copies/unmodifiable results, bad numeric/settings/geometry inputs, duplicate/invalid IDs, body/sample limits, no-dynamic-body rejection, frame arithmetic overflow, frame-center grids for all supported FPS values, axis/pivot/rotation mapping and multi-turn angle continuity. A backend dependency smoke test resolves a real two-body collision without platform libraries; it is not the production simulation adapter.
 
-A dedicated [core-only CI workflow](../../.github/workflows/physics-core.yml) runs these tests on Linux and Windows with JDK 21 and collects reports/JARs. Adding its definition does not itself establish a remote CI pass; record observed runs separately.
+The dedicated [core-only CI workflow](../../.github/workflows/physics-core.yml) completed successfully for implementation commit `a827fbc57a9e5c8acbd05387266c93f940138b0d`: [run 47628605836](https://github.com/skybord32222/AbsentMotion-Native/actions/runs/47628605836), [Windows job](https://github.com/skybord32222/AbsentMotion-Native/actions/runs/47628605836/job/146015690672) and [Linux job](https://github.com/skybord32222/AbsentMotion-Native/actions/runs/47628605836/job/146015690923). Both core test/JAR jobs used JDK 21 and collected reports/artifacts. These are standalone JVM core checks, not full Windows application or Android builds.
+
+## Independent review
+
+Exact implementation commit `a827fbc57a9e5c8acbd05387266c93f940138b0d`, against `7344aa9b1398c8a23f757302e82fbaf1577a86b4`, received an independent read-only source review of core implementation/tests, Gradle inclusion and CI. No blocking or other concrete actionable correctness defects were found in scope. The reviewer did not rerun tests; source review is separate from the observed local execution evidence above and does not accept future editor writes.
 
 ## Remaining programming
 
